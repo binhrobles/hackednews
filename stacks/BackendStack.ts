@@ -33,7 +33,7 @@ export function BackendStack({ stack }: StackContext) {
   });
 
   const liveDataFetch = new Cron(stack, 'LiveDataFetch', {
-    schedule: 'rate(4 hours)',
+    schedule: 'rate(2 hours)',
     job: 'packages/functions/liveDataFetch.handler',
   });
   liveDataFetch.bind([table]);

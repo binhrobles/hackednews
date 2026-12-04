@@ -1,6 +1,7 @@
 // range enum
 export enum Range {
   TODAY = 'today',
+  PAST_48H = '48h',
   WEEK = 'week',
   MONTH = 'month',
 }

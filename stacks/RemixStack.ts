@@ -1,4 +1,5 @@
 import { Certificate } from 'aws-cdk-lib/aws-certificatemanager';
+import { CfnFunction } from 'aws-cdk-lib/aws-lambda';
 import { RemixSite, StackContext, use } from 'sst/constructs';
 import { BackendStack } from './BackendStack';
 
@@ -20,6 +21,13 @@ export function RemixStack({ stack }: StackContext) {
       },
     },
   });
+
+  // Hard ceiling on concurrent SSR invocations (and the DynamoDB reads behind
+  // them); excess requests are throttled with a 429 and not billed.
+  const serverFn = site.cdk?.function?.node.defaultChild as
+    | CfnFunction
+    | undefined;
+  if (serverFn) serverFn.reservedConcurrentExecutions = 2;
 
   // Add the site's URL to stack output
   stack.addOutputs({
