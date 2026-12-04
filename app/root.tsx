@@ -22,6 +22,10 @@ export const links: LinksFunction = () => [
   { rel: 'stylesheet', href: styles },
 ];
 
+// Root loader only reads the theme cookie; skip refetching it on every
+// navigation so each page change costs one server invocation, not two.
+export const shouldRevalidate = () => false;
+
 export const meta: MetaFunction = () => {
   return [
     { title: 'Hacked News' },

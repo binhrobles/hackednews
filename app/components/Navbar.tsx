@@ -9,10 +9,12 @@ import { Range } from 'shared/consts';
 import ThemeToggle, { type Theme } from '~/components/ThemeToggle';
 
 const LABEL_TODAY = 'Today';
+const LABEL_48H = 'Past 48h';
 const LABEL_WEEK = 'The Week';
 
 const rangeToDisplay = (range: string, start: string) => {
   if (range === Range.TODAY) return LABEL_TODAY;
+  if (range === Range.PAST_48H) return LABEL_48H;
   if (range === Range.WEEK) return LABEL_WEEK;
   // TODO: Range.MONTH w/out start
   if (range === Range.MONTH && isYearMonth(start))
@@ -96,6 +98,16 @@ export default function Navbar({ theme }: { theme: Theme }) {
                   }}
                 >
                   {LABEL_TODAY}
+                </div>
+              </li>
+              <li>
+                <div
+                  className="btn btn-ghost"
+                  onClick={() => {
+                    handleRangeUpdate(Range.PAST_48H);
+                  }}
+                >
+                  {LABEL_48H}
                 </div>
               </li>
               <li>

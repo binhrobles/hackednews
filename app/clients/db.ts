@@ -65,23 +65,22 @@ const queryCommandFromRange = (
       Limit: STORIES_PER_PAGE,
     };
   } else {
-    // implicitly range === Range.TODAY
-    // fetch stories from last 24 hours
-    const now = Math.floor(Date.now() / 1000);
-    const yesterday = now - DAY_S;
+    // Range.TODAY / Range.PAST_48H (and fallback): every story in the window;
+    // no Limit, the index is time-ascending and the loader sorts by score
+    const windowS = range === Range.PAST_48H ? 2 * DAY_S : DAY_S;
+    const since = Math.floor(Date.now() / 1000) - windowS;
     queryCommandInput = {
       ...queryCommandInput,
       IndexName: 'StoriesByTimeIndex',
       KeyConditionExpression: '#type = :type AND #time > :time',
       ExpressionAttributeValues: {
         ':type': 'story',
-        ':time': yesterday,
+        ':time': since,
       },
       ExpressionAttributeNames: {
         '#type': 'type',
         '#time': 'time',
       },
-      Limit: STORIES_PER_PAGE,
     };
   }
 
