@@ -28,9 +28,17 @@ export function RemixStack({ stack }: StackContext) {
         ),
       },
     },
-    // CloudFront Free flat-rate plan disallows custom cache policies; SST's
-    // default server policy has a 0s TTL anyway.
-    cdk: { serverCachePolicy: CachePolicy.CACHING_DISABLED },
+    cdk: {
+      // CloudFront Free flat-rate plan disallows custom cache policies; SST's
+      // default server policy has a 0s TTL anyway.
+      serverCachePolicy: CachePolicy.CACHING_DISABLED,
+      distribution: {
+        // Web ACL created by the flat-rate plan subscription (console-managed);
+        // pinned so deploys don't detach it.
+        webAclId:
+          'arn:aws:wafv2:us-east-1:152014527758:global/webacl/CreatedByCloudFront-d108e450/7319e7f3-2f43-40a1-aa46-51605e6d0c26',
+      },
+    },
   });
 
   if (site.cdk) {
